@@ -49,8 +49,12 @@ CONTAINER ID   IMAGE          COMMAND           STATUS          PORTS           
 97e384948500   mini-api:1.0   "python app.py"   Up 23 seconds   0.0.0.0:5000->5000/tcp   api
 
 Mon conteneur api est bien là avec le statut "Up", donc ça veut dire qu'il tourne et qu'il a pas crash direct.
+
 4. Tester l'API avec curl :Ça a marché, code 200 et j'ai bien reçu mon petit JSON. Ce qui est intéressant c'est que le "hostname" qu'on voit c'est pas le nom de mon PC, c'est l'ID du conteneur (97e384948500, pareil que dans le docker ps juste au-dessus). Ça montre bien que le code tourne dans un truc à part, isolé de ma machine. 
+
 5. Regarder les logs: On voit que le serveur Flask a bien démarré, et on voit aussi ma requête curl de tout à l'heure qui apparaît dans les logs avec le code 200.
+
+   
 6.Aller voir dans le conteneur: 
 PS> docker exec -it api bash
 root@97e384948500:/app# ls /app
